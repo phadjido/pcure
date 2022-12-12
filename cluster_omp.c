@@ -1591,6 +1591,18 @@ void print_points(FILE *f, struct BTree *item, int cno, int lpat)
 /**/
 }
 
+void print_initial_assignment(FILE *f, struct BTree *item, int cno, int lpat)
+{
+  register int i, j;
+
+/**/  
+//  fprintf(f, "%d\n", cno);
+  for (i=0; i<item->size; ++i) {
+    fprintf(f,"%d %d\n", item->pats[i], cno);
+  }
+/**/
+}
+
 void print_results(FILE *f, struct BTree *item, int npat, int lpat)
 {
 	int i, cno;
@@ -1607,6 +1619,11 @@ void print_results(FILE *f, struct BTree *item, int npat, int lpat)
 
 	fprintf(f, "%d\n", cno);	/* number of clusters */
 
+  char tmpbuffer[80];
+  sprintf(tmpbuffer, "assign.%d.txt", getpid());
+
+  FILE *fd = fopen(tmpbuffer, "w");
+
 	if ((csize > 0)&&(print_clusters)) {  /* explicit size is given */
 		cno = 0;
 		for (i = 0; i < npat; i++) {
@@ -1614,6 +1631,7 @@ void print_results(FILE *f, struct BTree *item, int npat, int lpat)
 				//printf("CLUSTER %d AT ENTRY %d\n", cno, i);
 				print_rep_points(f, &item[i], cno, lpat);
 				print_points(f, &item[i], cno, lpat);
+				print_initial_assignment(fd, &item[i], cno, lpat);
 				++cno;
 			}
 			else {
