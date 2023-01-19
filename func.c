@@ -41,69 +41,23 @@ double psthread_gettime()
         gettimeofday(&tv, 0);
         return (double) (tv.tv_sec+tv.tv_usec/1000000.0);
 }
-#if 0
-#include <gsl/gsl_rng.h>
-#include <gsl/gsl_randist.h>
-#include <math.h>
 
-double mvnpdf(double *x, int n)
-{
-        double P;
-
-        P = gsl_ran_bivariate_gaussian_pdf(x[0], x[1], 1, 1, 0);
-//      printf ("mvnpfd(%.16f,%.16f) = %.16f\n", x[0], x[1], P);
-        return P;
-}
-#endif
 void fitfun(double *x, int n, double *res)
 {
-#if 0
-	*res = log(mvnpdf(x, n));      // - for cma
-#else
-	double f = 0.0;
 	int i;
+	double f = 0.0;
 
-#if 1
 	for (i=0; i<n-1; i++)   /* rosenbrock */
 		f = f + 100.0*pow((x[i+1]-x[i]*x[i]),2) + pow((x[i]-1.0),2);
-#endif
 
-#if 0
-	for (i=0; i<n; i++)     /* rastrigin */
-		f = f + pow(x[i],2) + 10.0 - 10.0*cos(2*pi*x[i]);
-#endif
-
-#if 0
-	f = 1e4*x[0]*x[0] + 1e-4*x[1]*x[1];     /* cigtab */
-	for(i = 2; i < n; i++)
-		f += x[i]*x[i];
-#endif
-
-//	*res = log(f);
 	*res = f;
-#endif
 	return;
-}
-
-#define SEED_RAND()     srand48(1)
-#define URAND()         drand48()
-
-#ifndef A1
-#define A1 2.0
-#endif
-#ifndef A2
-#define A2 1.0
-#endif 
-
-double get_rand(int k)
-{
-	return A1*URAND()-A2;
 }
 
 double cross(double *x, int n) {
 	double res;
 	int i;
-  
+
 	fitfun(x, n, &res);
 	return res;
 }
@@ -312,29 +266,21 @@ void compute_knn_bfs(double **xdata, double *q, int npat, int lpat, int knn, int
 	int i, max_i;
 	double max_d, new_d;
 	int norm = 2;
-	
+
 	for (i = 0; i < knn; i++) {
 		nn_x[i] = -1;
 		nn_d[i] = 1e99-i;
-//		printf("nn_d[%d]=%f\n", i, nn_d[i]);		
 	}
-	
+
 	max_d = compute_max_pos(nn_d, knn, &max_i);
 	for (i = 0; i < npat; i++) {
-//		new_d = compute_root(compute_distance(q, xdata[i], lpat, norm), norm);	// norm=2 
-		new_d = compute_dist(q, xdata[i], lpat);	// +norm 
+		new_d = compute_dist(q, xdata[i], lpat);	// +norm
 		if (new_d < max_d) {
 			nn_x[max_i] = i;
 			nn_d[max_i] = new_d;
 		}
 		max_d = compute_max_pos(nn_d, knn, &max_i);
-//		printf("max_d = %lf\n", max_d);
 	}
-	
-//	for (i = 0; i < knn; i++) {
-//		printf("i=%d nn_d=%f nn_x=%d\n", i, nn_d[i], nn_x[i]);		
-//	}
-
 
 	int temp_x, j;
 	double temp_d;
@@ -347,15 +293,6 @@ void compute_knn_bfs(double **xdata, double *q, int npat, int lpat, int knn, int
 		}
 	}
 
-
-/*	for (i = 0; i < n; i++) printf("%.5f ", p[i]);
-	printf("\n");
-	printf("nnbs: ");
-	for (i = 0; i < knn; i++) printf("%d ", nn_x[i]);
-//	for (i = 0; i < knn; i++) printf("%d(%.5lf,%.5lf) ", nn_x[i], nn_d[i], compute_dist_v(p, xdata[nn_x[i]], n));
-	printf("\n");
-*/
-
 	return;
 }
 #endif
@@ -363,11 +300,6 @@ void compute_knn_bfs(double **xdata, double *q, int npat, int lpat, int knn, int
 #ifndef MAX_NNB
 #define MAX_NNB	256
 #endif
-
-#if 1
-//#include "vertex.c"
-//#include "rbf.c"
-
 
 double predict_value(int dim, int knn, double *xdata, double *ydata, double *point, double *dist)
 {
@@ -395,38 +327,5 @@ double predict_value(int dim, int knn, double *xdata, double *ydata, double *poi
 	}
 	return sum_v;
 #endif
-#if 0	// FI (fitness inheritance)
-	double fi;
-	double min_d;
-	int min_pos;
-
-	min_d = compute_min_pos(dist, knn, &min_pos);
-
-	fi = ydata[min_pos];
-#endif
-#if 0	// RBF
-	rbf_t *rbf;
-	int nd = knn;
-	double rfi;
-
-//	if (is_vertex(xdata, point, nd, dim)) {
-//		printf("...\n");
-//		return 0.0;
-//	}
-
-//	rbf = rbf_create(nd, dim, xdata, ydata, "linear");
-//	rbf = rbf_create(nd, dim, xdata, ydata, "cubic");
-//	rbf = rbf_create(nd, dim, xdata, ydata, "gaussian");
-//	rbf = rbf_create(nd, dim, xdata, ydata, "thinplate");
-//	rbf = rbf_create(nd, dim, xdata, ydata, "multiquadrics");
-
-//        printf("rbfcon = %lf\n", rbf->rbfconst);
-//        printf("nsamples = %d\n", rbf->nsamples);
-
-	rfi = rbf_interp(point, rbf);
-
-	return rfi;
-#endif
 }
-#endif
 

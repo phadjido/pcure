@@ -9,15 +9,12 @@ Panagiotis E. Hadjidoukas (phadjido@cs.uoi.gr)
 Laurent Amsaleg (Laurent.Amsaleg@irisa.fr)
 
 ###
-Tested/supported platforms:
-- Omni/Linux/x86
-- OMPi/Linux/x86
-- Intel/Linux/x86
-- xlc/AIX/power
+Supported platforms:
+Any platform with a C compiler that supports OpenMP
 
 ###
 How to build the application:
-1) Edit Makefile and set the OpenMP compilation system
+1) Edit Makefile and set any flags
 2) Run make
 
 ####
@@ -50,29 +47,35 @@ Advanced options
 
 
 -u: enable pruning								(disabled)
--c: load centroids (the data file comes from a previous run of the program) 	(disabled)
+-c: load centroids (the data file comes from a previous run of the program)	(disabled)
 -x: output clustering results							(disabled)
 
 -g: print intermediate debug information					(disabled)
 
 
+Basic test
+-------------------
+*) $ ./cluster_omp.exe -k 4 -p 200 -d 2 -x  ex1.dat
+   $ python plot_dat.py ex1.dat assign.177334.txt 
+
 Simple examples
 -------------------
-*) cluster_omp.exe -k 4 -p 200 -d 2 ex1.dat
+*) $ cluster_omp.exe -k 4 -p 200 -d 2 ex1.dat
 
-*) cluster_omp.exe -k 1000 -p 5000 -d 24 -b data.bin
+*) $ cluster_omp.exe -k 1000 -p 5000 -d 24 -b data.bin
 
 More advanced examples
 ---------------------
-*) cluster_omp.exe -k 1000 -p 10000 -d 24 -f 10K_1K -u -x -b data.bin
+*) $ cluster_omp.exe -k 1000 -p 10000 -d 24 -f 10K_1K -u -x -b data.bin
 
-*) cluster_omp.exe -k 4 -p 100 -d 2 -s 100 ex1.dat
+*) $ cluster_omp.exe -k 4 -p 100 -d 2 -s 100 ex1.dat
 
-*) cluster_omp.exe -k 40 -p 200 -d 2 -f v1 ex1.dat
-   cluster_omp.exe -k 4 -p 40 -d 2 -f v2 ex1.dat.v1.out 
+
+*) $ cluster_omp.exe -k 40 -p 200 -d 2 -f v1 ex1.dat
+   $ cluster_omp.exe -k 4 -p 40 -d 2 -f v2 ex1.dat.v1.out 
    
-*) cluster_omp.exe -p 200 -d 2 -w ex1.dat.nnb_200 ex1.dat
-   cluster_omp.exe -k 4 -p 200 -d 2 -i ex1.dat.nnb_200 ex1.dat
+*) $ cluster_omp.exe -p 200 -d 2 -w ex1.dat.nnb_200 ex1.dat
+   $ cluster_omp.exe -k 4 -p 200 -d 2 -i ex1.dat.nnb_200 ex1.dat
 
 
 ###
@@ -94,7 +97,7 @@ Old contents of this file:
 > 
 > 2. You compile and run the code as follows:
 > 
-> 	% cluster -k 2 -a 0.1 -r 10 ex1.dat
+> % cluster -k 2 -a 0.1 -r 10 ex1.dat
 > 
 >     Note that -k option is for the number of clusters, -a is for alpha 
 >     parameter of CURE, and -r is the number of representative points of

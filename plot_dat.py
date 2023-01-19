@@ -9,8 +9,7 @@ data_filename = sys.argv[1]  # assign.27773.txt
 assign_filename = sys.argv[2]  # assign.27773.txt
 
 
-# matplotlib.use('Agg')
-matplotlib.use('TkAgg')
+# matplotlib.use('TkAgg')
 
 
 df = pd.read_csv(data_filename, header=None, sep=' ')

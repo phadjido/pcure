@@ -43,13 +43,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
-#ifndef WIN32
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/time.h>
-#else
-#include "getopt.h"
-#endif
 
 #include "alloc.h"
 #include "error.h"
