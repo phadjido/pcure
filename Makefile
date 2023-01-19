@@ -17,8 +17,8 @@ LDFLAGS += -lm # -fopenmp
 
 PROG_OMP	= cluster_omp.exe
 HDRS_OMP	= alloc.h cluster.h
-SRCS_OMP	= alloc.c cluster_omp.c
-OBJS_OMP	= alloc.o cluster_omp.o
+SRCS_OMP	= alloc.c cluster_omp.c evaluate.c
+OBJS_OMP	= alloc.o cluster_omp.o evaluate.o
 
 all: $(PROG_OMP)
 
@@ -30,6 +30,7 @@ assign.exe: assign.o alloc.o
 	$(CC) $(CFLAGS) -o assign.exe assign.o alloc.o  $(LDFLAGS)
 
 alloc.o: alloc.c $(HDRS_OMP)
+evaluate.o: evaluate.c
 cluster_omp.o: cluster_omp.c $(HDRS_OMP)
 assign.o: assign.c
 

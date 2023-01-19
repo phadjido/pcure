@@ -27,21 +27,6 @@ FILE *open_querydata()
 	return fp;
 }
 
-double read_nextnum(FILE *fp)
-{
-	double val;
-
-	fscanf(fp, "%lf", &val);
-	return val;
-}
-
-double psthread_gettime()
-{
-        struct timeval tv;
-        gettimeofday(&tv, 0);
-        return (double) (tv.tv_sec+tv.tv_usec/1000000.0);
-}
-
 void fitfun(double *x, int n, double *res)
 {
 	int i;

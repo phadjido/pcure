@@ -3,6 +3,8 @@
  *
  */
 
+#include <stdio.h>
+
 #if 1
 #define DATATYPE	double
 #define DATATYPE_FMT	"%lf"
@@ -49,3 +51,9 @@ extern struct BTree *new_tree();
 #endif
 
 
+extern double distance(DATATYPE *pat1, DATATYPE *pat2, int lpat);
+extern double my_gettime();
+extern double root(double r);
+extern double cure_pat_cluster_distance(DATATYPE *p, struct BTree *y, int lpat);
+extern void myknn(double **xdata, double *q, int npat, int lpat, int knn, int *nn_x, double *nn_d);
+extern double read_nextnum(FILE *fp);
